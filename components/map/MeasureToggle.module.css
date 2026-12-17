@@ -22,8 +22,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: calc(var(--map-control-btn) + 2px);
-    height: calc(var(--map-control-btn) + 2px);
+    width: var(--map-control-btn);
+    height: var(--map-control-btn);
     padding: 0;
 
     background: #2c2c2c;
@@ -75,7 +75,7 @@
     }
 }
 
-/* The emoji glyph is sized against the 32px button; at 44px it needs to grow
+/* The emoji glyph is sized against the 34px button; at 46px it needs to grow
    with it or the control reads as mostly empty. */
 @media (pointer: coarse) {
     .toggle {

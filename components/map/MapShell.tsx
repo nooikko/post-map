@@ -35,6 +35,7 @@ interface MapShellProps {
  * never loads during server rendering, which it does not survive.
  */
 export function MapShell({ markers }: MapShellProps) {
+    const posterRef = useRef<HTMLImageElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const [core, setCore] = useState<MapCore | null>(null);
     // The desktop sidebar opens with the app; the sheet has to be asked for.
@@ -159,18 +160,25 @@ export function MapShell({ markers }: MapShellProps) {
                         <GithubCorner className={styles.corner} reachable={panelOpen} />
                     </>
                 )}
-                {/*
-                  * Before the map container, not inside it: OpenLayers appends
-                  * its viewport to whatever element it is handed, and a
-                  * sibling image already in there would be laid out above it
-                  * rather than behind. The two are stacked by the module's
-                  * shared positioning instead.
-                  */}
-                <MapPoster />
-                <div ref={containerRef} className={styles.map} />
-                <MapMarkers markers={markers} core={core} className={styles.markers} />
-                <MeasureToggle onToggle={measure.toggle} />
-                <MeasureReadout onClear={measure.clear} />
+                <main>
+                    {/*
+                      * Before the map container, not inside it: OpenLayers appends
+                      * its viewport to whatever element it is handed, and a
+                      * sibling image already in there would be laid out above it
+                      * rather than behind. The two are stacked by the module's
+                      * shared positioning instead.
+                      */}
+                    <MapPoster ref={posterRef} />
+                    <div ref={containerRef} className={styles.map} />
+                    <MapMarkers
+                        markers={markers}
+                        core={core}
+                        posterRef={posterRef}
+                        className={styles.markers}
+                    />
+                    <MeasureToggle onToggle={measure.toggle} />
+                    <MeasureReadout onClear={measure.clear} />
+                </main>
             </div>
         </MapContext.Provider>
     );

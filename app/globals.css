@@ -40,10 +40,9 @@
      * read these so the stack stays aligned from one place.
      */
     --map-control-inset: 12px;
-    --map-control-btn: 32px;
+    --map-control-btn: 34px;
     --map-control-gap: 8px;
-    /* Zoom is two buttons plus its 1px top and bottom border. */
-    --map-control-zoom-h: calc(2 * var(--map-control-btn) + 2px);
+    --map-control-zoom-h: calc(2 * var(--map-control-btn));
 
     /*
      * Minimum hit area for a finger, in px because the root font-size below is
@@ -87,7 +86,7 @@
 @media (pointer: coarse) {
     :root {
         /* 44px is the usual floor for a touch target; the stack was at 32. */
-        --map-control-btn: 44px;
+        --map-control-btn: 46px;
         --map-control-inset: 16px;
     }
 }
@@ -133,8 +132,9 @@ body {
  * plain DOM outside React's tree — so these have to be global rather than CSS
  * Modules.
  */
+/* Let the aligned poster show through every unpainted tile. */
 .ol-viewport {
-    background: var(--bg);
+    background: transparent;
     outline: none;
 }
 
@@ -188,7 +188,9 @@ body {
      * and the map art.
      */
     background: #2c2c2c;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    /* Draw the frame inside the shared button width. */
+    outline: 1px solid rgba(255, 255, 255, 0.22);
+    outline-offset: -1px;
     border-radius: 4px;
     overflow: hidden;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
@@ -197,6 +199,7 @@ body {
 .ol-zoom button {
     width: var(--map-control-btn);
     height: var(--map-control-btn);
+    margin: 0;
     padding: 0;
     border: 0;
     border-radius: 0;

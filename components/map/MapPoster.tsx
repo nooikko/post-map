@@ -1,3 +1,5 @@
+import type { Ref } from 'react';
+
 import { POSTER_IMAGE } from '@/lib/seo/site';
 
 import styles from './MapShell.module.css';
@@ -16,7 +18,7 @@ import styles from './MapShell.module.css';
  * permanent URL for a query-string /_next/image one — worse to rank, worse to
  * link to.
  */
-export function MapPoster() {
+export function MapPoster({ ref }: { ref: Ref<HTMLImageElement> }) {
     return (
         // The wrapper is what carries the map's insets; the image fills it.
         // See the note on `.poster` in MapShell.module.css for why an <img>
@@ -24,12 +26,12 @@ export function MapPoster() {
         <div className={styles.poster}>
             {/* biome-ignore lint/performance/noImgElement: The public image URL contract is documented above. */}
             <img
+                ref={ref}
                 src={POSTER_IMAGE.url}
                 width={POSTER_IMAGE.width}
                 height={POSTER_IMAGE.height}
                 alt={POSTER_IMAGE.alt}
-                // Eager because it *is* the fold, but no `fetchPriority` —
-                // the tiles that replace it must not queue behind it.
+                fetchPriority="high"
                 loading="eager"
                 decoding="async"
                 draggable={false}
