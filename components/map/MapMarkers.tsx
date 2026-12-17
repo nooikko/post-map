@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useLayoutEffect, useMemo, useRef, type CSSProperties, type MouseEvent } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, type CSSProperties, type MouseEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 
@@ -15,6 +15,7 @@ import { useMeasureStore } from './measureStore';
 interface MapMarkersProps {
     markers: readonly Marker[];
     core: MapCore | null;
+    posterRef: RefObject<HTMLImageElement | null>;
     /** Positions the pre-map box in the map's place (MapShell.module.css). */
     className: string;
 }
@@ -60,7 +61,7 @@ function percent(value: number, of: number): string {
  * frame — is moved per rendered frame to track the view; the dots inside it
  * are placed by percentage and never touched.
  */
-export function MapMarkers({ markers, core, className }: MapMarkersProps) {
+export function MapMarkers({ markers, core, posterRef, className }: MapMarkersProps) {
     const frameRef = useRef<HTMLElement>(null);
     const press = useRef<Press>(UNPRESSED);
     const hidden = useHiddenLayers();
@@ -75,6 +76,7 @@ export function MapMarkers({ markers, core, className }: MapMarkersProps) {
     useLayoutEffect(() => {
         const frame = frameRef.current;
         if (!core || !frame) return;
+        const poster = posterRef.current;
         const { map } = core;
         const view = map.getView();
 
@@ -83,12 +85,20 @@ export function MapMarkers({ markers, core, className }: MapMarkersProps) {
             const origin = map.getPixelFromCoordinate([0, IMG_H]);
             if (!resolution || !origin) return;
             const scale = 1 / resolution;
-            frame.style.width = `${IMG_W * scale}px`;
-            frame.style.height = `${IMG_H * scale}px`;
+            // The poster and dots share the same image coordinates. Keep the
+            // fallback under the tiles even during a pan before the first paint.
+            const width = `${IMG_W * scale}px`;
+            const height = `${IMG_H * scale}px`;
             // Rotation as well, because alt+shift-drag still rotates the view on
             // a desktop. OpenLayers' rotation is clockwise, as CSS's is.
-            frame.style.transform =
+            const transform =
                 `translate(${origin[0]}px, ${origin[1]}px) rotate(${view.getRotation()}rad)`;
+            for (const element of [frame, poster]) {
+                if (!element) continue;
+                element.style.width = width;
+                element.style.height = height;
+                element.style.transform = transform;
+            }
             frame.style.setProperty('--dot-scale', String(dotScale(resolution)));
         };
 
@@ -125,11 +135,12 @@ export function MapMarkers({ markers, core, className }: MapMarkersProps) {
 
         return () => {
             map.un('postrender', sync);
+            poster?.removeAttribute('style');
             map.un('pointerdrag', onDrag);
             viewport.removeEventListener('pointerdown', onDown, true);
             window.removeEventListener('pointerup', onUp);
         };
-    }, [core]);
+    }, [core, posterRef]);
 
     const onClick = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
         // No press behind it: the keyboard or assistive technology activated

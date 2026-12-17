@@ -133,8 +133,9 @@ body {
  * plain DOM outside React's tree — so these have to be global rather than CSS
  * Modules.
  */
+/* Let the aligned poster show through every unpainted tile. */
 .ol-viewport {
-    background: var(--bg);
+    background: transparent;
     outline: none;
 }
 
