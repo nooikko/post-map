@@ -18,7 +18,7 @@ interface TopbarProps {
 
 export function Topbar({ panelOpen, onTogglePanel, panelLabel }: TopbarProps) {
     return (
-        <header className="absolute inset-x-0 top-0 z-500 flex h-(--topbar-h) items-center gap-2.5 border-b border-edge bg-panel px-3.5 text-[13px] backdrop-blur-lg select-none">
+        <header className="absolute inset-x-0 top-0 z-500 flex h-(--topbar-h) items-center gap-2.5 max-[380px]:gap-1 border-b border-edge bg-panel px-3.5 text-[13px] backdrop-blur-lg select-none">
             <button
                 type="button"
                 onClick={onTogglePanel}
@@ -38,12 +38,13 @@ export function Topbar({ panelOpen, onTogglePanel, panelLabel }: TopbarProps) {
               * sheet it becomes on touch starts closed, and a heading should
               * never be behind a tap.
               */}
-            <h1 className="font-bold tracking-[0.4px]">
-                {PROJECT_NAME}
-                <span className="font-normal text-muted before:mx-2 before:content-['·']">
-                    Map of Faerûn
-                </span>
-            </h1>
+            <div className="flex flex-col whitespace-nowrap leading-[16px] min-[560px]:flex-row min-[560px]:items-center">
+                <span className="font-bold tracking-[0.4px]">{PROJECT_NAME}</span>
+                <span aria-hidden="true" className="mx-2 hidden text-muted min-[560px]:inline">·</span>
+                <h1 className="text-panel-fg max-[560px]:text-[12px]">
+                    <span className="max-[380px]:sr-only">Interactive </span>Map of Faerûn
+                </h1>
+            </div>
             {/*
               * Map options and credits, each a button that opens a dialog.
               * Here rather than in the sidebar because the topbar is on screen

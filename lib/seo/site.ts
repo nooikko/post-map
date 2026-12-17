@@ -37,7 +37,7 @@ export const SITE_NAME = PROJECT_NAME;
  * searching for "Post Map" yet. Keep it under ~60 characters or Google
  * truncates it.
  */
-export const HOME_TITLE = 'Interactive Map of Faerûn — Forgotten Realms D&D Map';
+export const HOME_TITLE = 'Interactive Map of Faerûn — D&D Forgotten Realms';
 
 /**
  * The <meta name="description">, and the snippet that earns the click. Leads

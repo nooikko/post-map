@@ -52,7 +52,7 @@ export function TopbarDialog({ label, icon, className, done, children }: TopbarD
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded border border-transparent px-2 py-1.5 text-panel-fg coarse:min-h-(--touch-target-sm) coarse:px-3 hover:bg-white/6 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent${className ? ` ${className}` : ''}`}
             >
                 {icon}
-                <span className="text-[12px] coarse:hidden">{label}</span>
+                <span className="text-[12px] coarse:hidden max-[480px]:sr-only">{label}</span>
                 <span className="sr-only not-coarse:hidden">{label}</span>
             </button>
 
